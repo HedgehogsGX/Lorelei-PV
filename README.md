@@ -6,7 +6,7 @@ Nine editions of a 3D music film, with the Metal renderer, art, camera and light
 
 ## Watch or review
 
-Sign in to GitHub with access to this private repository. These downloads work independently of a source checkout.
+You can download these files without cloning the repository. If access is restricted, sign in to GitHub with an account that has access.
 
 | Download | What to look for |
 | --- | --- |
@@ -42,7 +42,9 @@ Re-run the same command after an interrupted download. Existing files are preser
 
 ## Continue production
 
-See [the editing and rebuild guide](HANDOVER.md) for the Mac setup, a six-frame test, input dependencies, output paths and instructions for preparing another handover.
+After restoring the project, [set up the render Mac](HANDOVER.md#set-up-a-render-mac). Use `bash rebuild.sh 110` for the two short films or `bash rebuild.sh all` for all nine editions, their previews and comparisons, the G soundtrack and the five Blender studies. Each target writes into a fresh folder and preserves the delivered files.
+
+The [rebuild guide](HANDOVER.md#run-the-complete-rebuild) lists individual targets, dependencies and the differences between the original masters and fresh renders.
 
 | Edition | Working notes |
 | --- | --- |

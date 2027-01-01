@@ -23,5 +23,8 @@ Source/Stage/render
 /Milestones/*.zip
 /Soundtrack/LORELEI - G - Long version.wav
 
-# Isolated Resonance renders
+# Full-length renders and study exports
 /Rebuild.*/
+
+# In-progress downloads in a restored checkout
+.handover-*/
