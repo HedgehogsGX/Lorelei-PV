@@ -1,0 +1,14 @@
+# Preserve the bytes of the archived source across platforms.
+* -text
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.mp4 binary
+*.glb binary
+*.mesh binary
+*.f32 binary
+*.gray binary
+*.hdr binary
+*.jpg binary
+*.png binary
+*.zip binary

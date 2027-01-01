@@ -1,0 +1,159 @@
+#pragma once
+namespace sanctuary {
+// A different register of the spiral. The rods chime in pairs. Each has
+// its own attack and a short after-image on the droplets beneath it.
+inline void cascade(Shot&q,Sound& v,float height,float amp,float phase){
+    for(int i=0;i<58;i++){
+        int k=283*i+811;
+        float a=tau*i/58.f+phase;
+        float r=3.161f+1.691f*rnd(k+2);
+        V d=circle(a),n=cross(Y,d);
+        float h=v.rim[i%8],accent=powf(.5f+.5f*cosf(3.f*a-q.b*1.57f),9);
+        float l=.39f+1.67f*sq(rnd(k+7))+.43f*h;
+        V pos=d*r+Y*(height+1.49f*sinf(2*a+.481f*q.t)+.98f*signedR(k+81)+amp*accent*.59f);
+        float w=.017f+.043f*sq(rnd(k+30));
+        V tone=lerp(pale,gild,rnd(k+3));
+        float power=(.61f+1.37f*accent+1.624f*h)*amp;
+        q.g.rod(pos,pos+Y*l,w,PRISM,tone,6);
+        q.g.rod(pos+n*w,pos+n*w+Y*l,.007f+.009f*h,LAMP,tone*power,5);
+        for(int m=0;m<19;m++){
+            float z=fract(rnd(k+114*m)+q.t*(.29f+.21f*rnd(k+7)));
+            V p=pos+Y*(l*.04f-z*(1.4f+1.41f*rnd(k+4)))+n*.17f*sinf(z*4.23f);
+            q.speck(p,.021f+.053f*rnd(k+m),tone*(power*(1.f-z)),m%9==0?1:0);
+        }
+    }
+}
+inline void refrain(Shot&q){
+    auto&s=q.s;float b=q.b,t=q.t,x=b-608;
+    Sound v(q,false);air(q,v,.11f+.74f*fade(4,29,x));
+    V focus;
+    if(b<624){
+        focus={0,15.17f,.21f};
+        float through=travel::step(607.14f,611.97f,616.18f,b);
+        q.camera(travel::arc({-4.71f,13.61f,13.28f},focus,through,15,3.05f,-.97f),focus,39.93f);
+    }else{
+        V eye={-2.01f,9.16f,6.11f};
+        focus={-.074f,9.71f,.246f};
+        float near=travel::step(624.18f,631.97f,638,b);
+        q.camera(travel::arc(eye,focus,near,27,1.69f,.29f),focus,37.96f);
+    }
+    room(q,v,.186f,14.31f-.843f*fade(0,17,x),.213f*v.high,x>=16);
+    cascade(q,v,14.81f+1.47f*fade(11,26,x),1.221f-.991f*fade(16,27,x),x*.074f);
+    float down=fade(6,24,x);
+    stream(q,v,14.67f-6.36f*down,2.71f+.88f*down,.597f*x,1.07f,.19f);
+    s.water.w=0;s.edits.w=.121f;
+    s.fx.x=.052f*v.high;
+    s.fx.y=.189f*pulse(x,3.28f)+.053f*v.high;
+    s.lens.z=.119f+.062f*v.high;
+    s.aim.w*=.731f+.156f*down;
+    rack(q,focus,13.3f,34);
+    s.shadow=pack(focus,5.16f-3.43f*fade(23,32,x));
+}
+inline void exchange(Shot&q){
+    float b=q.b;auto&s=q.s;
+    if(b<648){
+        Sound v(q,false);air(q,v,.817f);
+        V lid=applyP(trs(Y*10.18f,.583f,-.069f),V{.146f,-.094f,.818f});
+        V target=lid-X*.086f-Y*.034f;
+        q.camera(target+V{.021f,.043f,.594f},target,31.8f);
+        rack(q,lid,14.136f,31.94f);
+        q.instance("cast",trs(Y*10.18f,.583f,-.069f));
+        q.instance("walls",Identity,unit4,false);
+        s.shadow=pack(lid,1.1f);s.water={};
+        s.aim.w=.771f;
+        floatDust(q,413,.73f,.0048f,.701f,312,lid);
+        s.fx.y=.211f*sq(fade(646.91f,648,b));
+    }else{
+        q.b=42.f+5.1f*prelude::drift(648,656,b);lookUp(q);q.b=b;
+        float come=fade(652,656,b);
+        s.aim.w=.76f-.214f*come;
+        s.fx.y=.107f*pulse(b-648,3.47f);
+        s.up.w+=.091f*come;
+        s.fx.z=1.-.94f*sq(fade(654.816f,656,b));
+    }
+}
+inline void release(Shot&q,float f){
+    M transform=trs(Y*10.18f,.583f,-.069f);
+    for(auto& item:q.layout)if(item.tag=="stone"){
+        item.inst.data={f,0,1,1};item.casts=f<1.91f;
+    }
+    for(auto& item:q.layout)if(item.tag=="summer"){
+        auto& m=item.inst.transform;
+        float z=m.columns[3].y;
+        float travel=fade(1.461f+.41f*z,2.23f+.41f*z,f);
+        float scale=1.f-travel*(.81f+.189f*fade(2.8f,4.3f,z));
+        m.columns[0]*=scale;m.columns[1]*=scale;m.columns[2]*=scale;
+        m.columns[3].y-=min(z,2.f)*travel*.662f;
+    }
+    if(f<0||f>10.36f)return;
+    auto g=q.g.v.size(),d=q.dots.v.size();
+    farewell::dissolve(q,f,V{0,6.42f,.27f});
+    auto convert=[&](Mesh& mesh,size_t begin){
+        for(size_t i=begin;i<mesh.v.size();i++){
+            auto &v=mesh.v[i];v.p=applyP(transform,v.p);v.n=norm(applyD(transform,v.n));
+        }
+    };
+    convert(q.g,g);convert(q.dots,d);
+}
+// The bank, the last portrait and the empty stair. Hold the composition
+// through the whole dissolve to let the stone itself disappear.
+inline void farewell(Shot&q){
+    auto&s=q.s;float b=q.b,x=b-656,t=q.t;
+    Sound v(q,false);float lift=fade(2,29,x),lit=fade(29,54,x);
+    air(q,v,.53f*(1.f-lift));
+    if(b<672){
+        float home=travel::step(658.61f,666.48f,671.98f,b);
+        bankView(q,7.47f*home);
+    }else if(b<688){
+        float look=travel::step(673.75f,681.48f,686.91f,b);
+        V aim={-.116f,8.29f+.141f*look,.497f};
+        q.camera(travel::arc({5.93f,7.681f,7.214f},aim,look,-27,.95f,.67f),aim,37.13f);
+    }else{
+        V centre={0,7.95f,.27f},eye={-1.46f,4.73f,19.14f};
+        float release=travel::step(688,696,699.5f,b);
+        q.camera(eye+norm(eye-centre)*(7.32f*release),centre,41.11f);
+    }
+    s.air.x+=.19f*lit;
+    s.sunRGB={1,.891f,.734f,.412f+.132f*lit};
+    s.fog.w=.0183f;s.aim.w*=.906f;
+    s.edits.w=.127f;
+    float spin=.177f-.45f*lift+.341f*lit;
+    room(q,v,spin,13.44f+.391f*lift,.84f*v.bass);
+    if(b>=672&&b<688)s.water.w=0;
+    float dis=(x-43.51f)*.452f;
+    if(dis>0)release(q,dis);
+    float climb=fade(41,61,x);
+    stream(q,v,4.19f+4.18f*lift+6.71f*climb,5.41f-2.351f*lift+1.61f*lit-3.67f*climb,.47f*x,1.281f-.341f*climb,.587f);
+    shoal::eddies(q,t*.717f,(1.37f+1.13f*v.high)*(1.f-.94f*climb));
+    shoal::thread(q,t*.19f,.571f+.313f*v.high);
+    float radius=6.6f+.617f*v.open;
+    petalTide(q,Y*(2.13f+11.73f*lit),radius,-t*.941f,2.47f,724,844,true);
+    cascade(q,v,17.47f+1.071f*lit,.69f+.831f*lit,-x*.037f);
+    s.fx.y=.219f*pulse(x,3.41f)+.061f*peak(x,31.95f,.531f)+.023f*v.high+.91f*sq(fade(62.16f,64,x));
+    s.fx.x=.063f*pulse(x,2.21f)+.12f*fade(62,64,x);
+    s.lens.z=.113f+.079f*v.high;
+}
+// A single petal on the print is the trace of everything between the two
+// boat shots. Both see the same bench from the same fixed position.
+inline void keepsake(Shot&q){
+    float b=q.b,t=q.t;
+    q.b=35.34f-3.17f*fade(720,734,b);
+    q.t=t*.39f;
+    waterline::card(q,true);
+    auto tr=simd_mul(hullTransform(q.t,ZERO,0),trs(V{.034f,.332f,.008f},1,.502f));
+    q.b=b;q.t=t;
+    auto& s=q.s;
+    float f=fade(720,731,b);
+    auto petal=[&](float u,float v){
+        float z=2*u-1;
+        float w=.0141f*sqrtf(max(.0f,sinf(PI*v)));
+        V p={.069f+.039f*v+w*z*.41f,.002f+.0041f*sq(z)+.003f*sq(v),.014f-.018f*v+z*w};
+        p.y+=.0014f*sinf(t*3.17f)*sq(v);
+        return applyP(tr,p);
+    };
+    q.g.patch(14,25,petal,BLOSSOM,V{1,.423,.367});
+    s.aim.w=.704f-.237f*f;
+    s.fx.y=.39f*pulse(b-720,1.861f);
+    s.fx.z=1.f-fade(203.39f,206.31f,t);
+}
+}

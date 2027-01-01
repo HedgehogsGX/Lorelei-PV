@@ -1,0 +1,29 @@
+version,section,event_type,count,aligned,chance_fraction,actual_fraction,lift,z_descriptive
+Original,Whole film,Within shot,2059,360,0.11072,0.17484,1.579,9.273
+Original,Whole film,Edit,63,29,0.11393,0.46032,4.04,8.653
+Original,Rose,Within shot,218,77,0.23944,0.35321,1.475,3.936
+Original,Rose,Edit,2,1,0.23996,0.5,2.084,0.861
+Original,Eclipse,Within shot,196,45,0.1322,0.22959,1.737,4.026
+Original,Eclipse,Edit,4,3,0.13725,0.75,5.464,3.561
+Original,Late score,Within shot,545,132,0.13728,0.2422,1.764,7.117
+Original,Late score,Edit,14,9,0.14094,0.64286,4.561,5.397
+Original,River dial,Within shot,159,31,0.09528,0.19497,2.046,4.281
+Original,River dial,Edit,4,2,0.09795,0.5,5.105,2.705
+Original,Escapement,Within shot,94,38,0.23827,0.40426,1.697,3.777
+Original,Escapement,Edit,1,1,0.24067,1.0,4.155,1.776
+Original,Last chime,Within shot,170,41,0.13409,0.24118,1.799,4.098
+Original,Last chime,Edit,4,3,0.13819,0.75,5.427,3.546
+Revision,Whole film,Within shot,1869,360,0.11058,0.19262,1.742,11.308
+Revision,Whole film,Edit,58,29,0.11393,0.5,4.389,9.254
+Revision,Rose,Within shot,218,77,0.23944,0.35321,1.475,3.936
+Revision,Rose,Edit,2,1,0.23996,0.5,2.084,0.861
+Revision,Eclipse,Within shot,196,45,0.1322,0.22959,1.737,4.026
+Revision,Eclipse,Edit,4,3,0.13725,0.75,5.464,3.561
+Revision,Late score,Within shot,545,132,0.13728,0.2422,1.764,7.117
+Revision,Late score,Edit,14,9,0.14094,0.64286,4.561,5.397
+Revision,River dial,Within shot,159,31,0.09528,0.19497,2.046,4.281
+Revision,River dial,Edit,4,2,0.09795,0.5,5.105,2.705
+Revision,Escapement,Within shot,94,38,0.23827,0.40426,1.697,3.777
+Revision,Escapement,Edit,1,1,0.24067,1.0,4.155,1.776
+Revision,Last chime,Within shot,170,41,0.13409,0.24118,1.799,4.098
+Revision,Last chime,Edit,4,3,0.13819,0.75,5.427,3.546
