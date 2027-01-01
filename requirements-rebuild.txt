@@ -1,0 +1,8 @@
+# Tested with CPython 3.9.6 on Apple silicon. See HANDOVER.md for native tools.
+numpy==2.0.2
+Pillow==11.2.1
+scipy==1.13.1
+soundfile==0.13.1
+opencv-python-headless==4.12.0.88
+cffi==2.0.0
+pycparser==2.23
