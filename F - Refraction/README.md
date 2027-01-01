@@ -6,7 +6,7 @@ This edition follows the picture clock of the local AWC cutscene through 1:50 an
 
 ## Comparing the opening
 
-Open [Review.html](Review.html) from this folder. The left view plays the muted local reference. The right view plays the new cut with F audio. The reference file lives in the original **loreleipv** folder on the Desktop. The two MP4s here play independently without that file.
+From the repository root, run `python3 handover.py --only refraction` to restore the films and [AWC reference](../Reference%20study/AWC%20-%20G6WpxJLc2ss.mp4). Open [Review.html](Review.html) from this folder. The left view plays the muted reference. The right view plays the new cut with F audio. The two MP4s here play independently without the reference.
 
 Use **4** for both pictures, **5** for the movable split, **1** for the reference and **2** for Refraction. Select a moment, then press **L** to loop it. **Space** plays or pauses. The arrow keys step through the 60 fps film. Each reference frame spans two frames of Refraction.
 

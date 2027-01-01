@@ -8,7 +8,7 @@ The two movies share one 3D render, cut to the first 1:50 of the supplied AWC vi
 
 ## Review
 
-Open [Review.html](Review.html) locally with the supplied reference still in its original folder. The reference plays muted on the left. The new picture plays on the right. The music controls switch between the two mixes at the current frame. Each movie also plays independently.
+From the repository root, run `python3 handover.py --only 110` to restore both movies and the [AWC reference](../Reference%20study/AWC%20-%20G6WpxJLc2ss.mp4). Open [Review.html](Review.html) locally. The reference plays muted on the left. The new picture plays on the right. The music controls switch between the two mixes at the current frame. Each movie also plays independently.
 
 Press **Space** to play or pause, **←** and **→** to step one frame and **L** to loop the selected section. Press **5** to drag the divider across the picture, **4** for side by side, **1** for the reference or **2** for the 3D cut.
 

@@ -115,7 +115,7 @@ main.pair{width:min(96vw,2180px)}
 </header>
 <section class="stage" data-mode="pair" aria-label="Synchronized video">
  <figure class="refraction"><video preload="metadata" playsinline poster="Source/Previews/Film.jpg" src="Opening%20-%201m50.mp4"></video><figcaption>Refraction &nbsp; · &nbsp; 60 fps</figcaption></figure>
- <figure class="reference"><video preload="metadata" muted playsinline poster="Source/Previews/Study.jpg" src="../../loreleipv/%5BADOFAI%20Custom%5D%20%E3%81%8B%E3%82%81%E3%82%8A%E3%81%82%28Camellia%29%20-%20LORELEI%20%20%20%20%20by%20AWC%20Chart%20Team%20%E3%80%8APhantasticus%20Initium%E3%80%8B%20%5BG6WpxJLc2ss%5D.mp4"></video><figcaption>Local reference &nbsp; · &nbsp; 30 fps</figcaption></figure>
+ <figure class="reference"><video preload="metadata" muted playsinline poster="Source/Previews/Study.jpg" src="../Reference%20study/AWC%20-%20G6WpxJLc2ss.mp4"></video><figcaption>Local reference &nbsp; · &nbsp; 30 fps</figcaption></figure>
  <div id="cover" aria-hidden="true"><i></i></div>
  <div id="divider" role="slider" tabindex="0" aria-label="Reference share of picture" aria-valuenow="50" aria-valuemin="2" aria-valuemax="98"></div>
  <div id="issue" hidden role="alert"></div>
@@ -191,7 +191,7 @@ function select(mode){
   note();
   $('#issue').hidden=true;
   if(master.error||(follower.error&&mode!=='refraction')){
-    fail('Keep the opening and local reference in their original folders.');
+    fail('Restore the opening and AWC reference with handover.py.');
     return;
   }
   if(!running&&cover.hidden&&follower.readyState>0&&Math.abs(master.currentTime-follower.currentTime)>.01)follower.currentTime=master.currentTime;

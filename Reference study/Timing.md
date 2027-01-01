@@ -1,6 +1,8 @@
 # LORELEI · Soundtrack and picture timing
 
-**The alternate recording is still missing.** Neither Music library match contains a distinct replacement passage. The [project MP3](../Rapids/Source/LORELEI.mp3) and both PV cuts remain unchanged. The edit points, transition checks and audition file depend on the missing recording.
+> **Historical study.** The notes below predate the [soundtrack edits](../Soundtrack/README.md). The [AWC video](AWC%20-%20G6WpxJLc2ss.mp4) is included in the handover release. The original search for alternate audio is recorded here for context.
+
+At the time of this study, neither Music library match contained a distinct replacement passage. The [project MP3](../Rapids/Source/LORELEI.mp3) and both PV cuts were unchanged. The edit points, transition checks and audition file were pending.
 
 The AWC2023 file matches the project MP3 byte for byte. The shorter 44.1 kHz file starts the same material about **1.033 seconds earlier**. After aligning it to the 48 kHz source, the musical content matches throughout the first 1:50. The lowest one-second average spectral similarity was 0.976 on a scale where 1 is identical, using 100 ms stereo windows up to 12 kHz. This compares the two local recordings only.
 
